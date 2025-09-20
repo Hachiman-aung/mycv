@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aung Kaung San - CV</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .cv-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            margin-bottom: 20px;
+            overflow: hidden;
+            background: #2c3e50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-img i {
+            font-size: 70px;
+            color: white;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #4b6cb7;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: #4b6cb7;
+        }
+
+        .title {
+            font-size: 1.2rem;
+            color: #e0e0e0;
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-item i {
+            color: #4b6cb7;
+            background: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 30px;
+        }
+
+        .left-column,
+        .right-column {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .about p {
+            text-align: justify;
+            margin-bottom: 15px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .skill-category {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .skill-category h4 {
+            margin-bottom: 10px;
+            color: #4b6cb7;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .skill-list li::before {
+            content: "•";
+            color: #4b6cb7;
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-right: 5px;
+        }
+
+        .projects {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .project-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-card h3 {
+            color: #4b6cb7;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .education-item,
+        .experience-item {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .education-item:last-child,
+        .experience-item:last-child {
+            border-bottom: none;
+        }
+
+        .education-item h4,
+        .experience-item h4 {
+            color: #4b6cb7;
+            margin-bottom: 5px;
+        }
+
+        .date {
+            color: #777;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .languages,
+        .interests {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .language-item,
+        .interest-item {
+            background: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        footer {
+            background: #182848;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cv-container">
+        <header>
+            <div class="header-content">
+                <div class="profile-img">
+                    <!-- REPLACE THE IMAGE SOURCE WITH YOUR PHOTO -->
+                    <img src="aks.jpg" alt="Aung Kaung San">
+                </div>
+                <h1>AUNG KAUNG SAN</h1>
+                <div class="title">COMPUTER SCIENCE GRADUATE 2025</div>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+959 972608959</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>aks2002519@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Insein Road, BPI Bus Stop, Yangon Technological University</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="left-column">
+                <section class="section about">
+                    <h2 class="reveal">About Me</h2>
+                    <p class="reveal">Computer Science graduate from Polytechnic University (Dawei). Completed
+                        internship at ICTRC, contributing to projects involving Number Plate Recognition and AI-powered
+                        surveillance cameras.</p>
+                    <p class="reveal">Passionate about using the MERN stack to build real-world web applications and
+                        enhance user experience.</p>
+                </section>
+
+                <section class="section">
+                    <h2 class="reveal">Education</h2>
+                    <div class="education-item reveal">
+                        <h4>Bachelor of Computer Science (B.C.Sc)</h4>
+                        <div class="date">2018 - 2025</div>
+                        <p>Polytechnic University (Dawei)</p>
+                    </div>
+                    <div class="education-item reveal">
+                        <h4>Cloud Training</h4>
+                        <div class="date">2025</div>
+                    </div>
+                    <div class="education-item reveal">
+                        <h4>Ubuntu Training</h4>
+                        <div class="date">2025</div>
+                    </div>
+                    <div class="education-item reveal">
+                        <h4>Agile and Scrum Training</h4>
+                        <div class="date">2025</div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="reveal">Languages</h2>
+                    <div class="languages">
+                        <div class="language-item reveal">Myanmar - Native</div>
+                        <div class="language-item reveal">English - Upper Intermediate</div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="right-column">
+                <section class="section">
+                    <h2 class="reveal">Technical Skills</h2>
+                    <div class="skills-grid">
+                        <div class="skill-category reveal">
+                            <h4>Programming</h4>
+                            <ul class="skill-list">
+                                <li>Python (Intermediate)</li>
+                                <li>JavaScript (Beginner)</li>
+                                <li>C++ (Basic)</li>
+                                <li>Java (OOP Basics)</li>
+                            </ul>
+                        </div>
+                        <div class="skill-category reveal">
+                            <h4>Tools</h4>
+                            <ul class="skill-list">
+                                <li>Git & GitHub</li>
+                                <li>Wireshark</li>
+                                <li>Kali Linux</li>
+                            </ul>
+                        </div>
+                        <div class="skill-category reveal">
+                            <h4>Data Visualization</h4>
+                            <ul class="skill-list">
+                                <li>Matplotlib</li>
+                                <li>Seaborn (Beginner)</li>
+                            </ul>
+                        </div>
+                        <div class="skill-category reveal">
+                            <h4>Databases</h4>
+                            <ul class="skill-list">
+                                <li>MongoDB (Intermediate)</li>
+                                <li>SQL (Intermediate)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="reveal">Projects</h2>
+                    <div class="projects">
+                        <div class="project-card reveal">
+                            <h3>Imageicraft</h3>
+                            <p>Ai power text to image generation and editing studion using brai api</p>
+                        </div>
+                        <div class="project-card reveal">
+                            <h3>Speech Recognition</h3>
+                            <p>Custom Wav2Vec 2.0 speech-to-text model for English & Myanmar.</p>
+                        </div>
+                        <div class="project-card reveal">
+                            <h3>POS Tagger</h3>
+                            <p>LSTM-based Myanmar Part-of-Speech tagging model.</p>
+                        </div>
+                        <div class="project-card reveal">
+                            <h3>Sales Forecasting</h3>
+                            <p>LSTM model for predicting Walmart-style sales trends.</p>
+                        </div>
+                        <div class="project-card reveal">
+                            <h3>Library Management System</h3>
+                            <p>MySQL database project with web interface using HTML, CSS, JavaScript.</p>
+                        </div>
+                        <div class="project-card reveal">
+                            <h3>SQL Injection Attack Simulation</h3>
+                            <p>Security demonstration using Kali Linux tools.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="reveal">Soft Skills</h2>
+                    <div class="languages">
+                        <div class="language-item reveal">Communication</div>
+                        <div class="language-item reveal">Analytical Thinking</div>
+                        <div class="language-item reveal">Creative Problem-Solving</div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+
+    </div>
+
+    <script>
+
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+
+        window.addEventListener("load", reveal);
+    </script>
+</body>
+
+</html>
